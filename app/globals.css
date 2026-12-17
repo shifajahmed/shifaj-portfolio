@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,[data-theme="dark"]{--bg:7 10 22;--panel:15 20 40;--line:38 46 80;--ink:238 241 255;--mute:145 156 196;--brand:79 124 255;--hot:255 170 60;--orb:.5}
+[data-theme="light"]{--bg:244 246 255;--panel:255 255 255;--line:214 221 245;--ink:14 18 42;--mute:90 99 138;--brand:52 96 235;--hot:224 130 20;--orb:.28}
+
+@layer base {
+  html{scroll-behavior:smooth}
+  body{@apply bg-bg font-sans text-ink antialiased overflow-x-clip transition-colors duration-300}
+  h1,h2,h3,h4{@apply font-display tracking-tight}
+  :focus-visible{outline:3px solid rgb(var(--hot));outline-offset:3px;border-radius:8px}
+}
+
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}.no-scrollbar::-webkit-scrollbar{display:none}
+.grid-bg{background-image:linear-gradient(rgb(var(--line)/.35) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--line)/.35) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%)}
+html.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto}html.js .reveal{opacity:1;transform:none}}
